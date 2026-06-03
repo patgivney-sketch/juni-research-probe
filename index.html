@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSSI INTERFACE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+  <div class="screen">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div>J.U.N.I // DEEP SPACE VESSEL</div>
+      <div id="day">DAY 1</div>
+      <div id="time">00:00</div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- STATUS -->
+    <!-- ===================== -->
+
+    <div class="section dual-panel">
+      <div class="section-title">SYSTEM STATUS</div>
+
+      <div class="dual-content">
+        <div id="stats"></div>
+
+        <div class="hologram-panel">
+          <div class="hologram-core"></div>
+          <img src="ship.png" class="hologram-image" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- TERMINAL -->
+    <!-- ===================== -->
+
+    <div class="section">
+      <div class="section-title">TERMINAL OUTPUT</div>
+      <div id="log" class="log"></div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- COMMAND PANEL (THIS IS YOUR SCREEN SWITCH AREA) -->
+    <!-- ===================== -->
+
+    <div class="section command-panel">
+
+      <!-- STATIC TITLE -->
+      <div class="section-title">COMMAND INPUT</div>
+
+      <!-- DEFAULT BUTTON GRID -->
+      <div id="commandButtons" class="button-grid">
+        <button onclick="openAdvanceModal()">ADVANCE CYCLE</button>
+        <button onclick="openIntegrityModal()">SHIP INTEGRITY</button>
+
+        <button id="deployDroneButton" onclick="openMiningModal()">DEPLOY DRONE</button>
+        <button onclick="openOxygenModal()">OXYGEN CONTROL</button>
+
+        <button onclick="openSynthesisModal()">SYNTHESIS MODULE</button>
+        <button onclick="openResearchModal()">RESEARCH LAB</button>
+        <button onclick="openAgricultureModal()">AGRICULTURE MODULE</button>
+        <button onclick="resetGame()">RESET SYSTEM</button>
+      </div>
+
+      <!-- INLINE SCREEN (REPLACES BUTTONS) -->
+      <div id="commandModal" class="hidden"></div>
+
+    </div>
+
+  </div> <!-- END SCREEN -->
+
+</div>
+
+<script src="state.js"></script>
+<script src="util.js"></script>
+<script src="events.js"></script>
+<script src="tick.js"></script>
+<script src="ui.js"></script>
+<script src="research_logs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

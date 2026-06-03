@@ -1,0 +1,722 @@
+/* =====================
+   BASE
+===================== */
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at center, #0a0d12, #05070b);
+  font-family: "Courier New", monospace;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* =====================
+   CONSOLE BODY (WHITE)
+===================== */
+
+#app {
+  width: min(100vw, 420px);
+  height: 100vh;
+
+  background: #dcdfe3;
+  border-radius: 18px;
+  padding: 10px;
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.9),
+    inset 0 -8px 25px rgba(0,0,0,0.2);
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* =====================
+   PANELS (SCREEN UI)
+===================== */
+
+.header,
+.section {
+  position: relative; /* required for overlays */
+  flex-shrink: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 30, 45, 0.95),
+    rgba(5, 10, 18, 0.95)
+  );
+
+  border-radius: 10px;
+  border: 1px solid #2a3a4f;
+
+  padding: 8px;
+  margin-bottom: 8px;
+
+  box-shadow:
+    inset 0 0 15px rgba(0,200,255,0.06),
+    0 2px 10px rgba(0,0,0,0.7);
+}
+
+/* subtle glow layer */
+.header::before,
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 200, 255, 0.08),
+    transparent 70%
+  );
+
+  z-index: 1;
+}
+
+/* scanlines (FIXED + STRONGER) */
+.header::after,
+.section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 255, 0.07),
+    rgba(0, 255, 255, 0.07) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+
+  z-index: 2;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+
+
+/* =====================
+   HEADER
+===================== */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+
+  color: #7ee8ff;
+  letter-spacing: 1.5px;
+
+  border-bottom: 2px solid rgba(0,255,255,0.1);
+}
+
+/* =====================
+   SECTION TITLES
+===================== */
+
+.section-title {
+  font-size: 10px;
+  color: rgba(180,220,255,0.6);
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+
+/* =====================
+   STATUS
+===================== */
+
+#stats div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #d9f1ff;
+
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding: 2px 0;
+}
+
+/* =====================
+   TERMINAL LOG
+===================== */
+
+.log {
+  height: 20vh;
+  max-height: 160px;
+
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  font-size: 13px;
+  color: #cdeaff;
+
+  position: relative;
+}
+
+/* log glow */
+.log::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0,200,255,0.08), transparent 70%);
+  pointer-events: none;
+}
+
+/* log scanlines (slightly lighter so layered effect works) */
+.log::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+/* entries */
+.log-entry {
+  margin-bottom: 3px;
+}
+
+.log-entry.system {
+  color: #67e8ff;
+}
+
+.log-entry.warning {
+  color: #ffc46b;
+}
+
+.log-entry.error {
+  color: #ff6b6b;
+}
+
+/* blinking cursor */
+.log-entry:last-child::after {
+  content: "▊";
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* =====================
+   BUTTON GRID
+===================== */
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* =====================
+   BUTTONS (LED STYLE)
+===================== */
+
+button {
+  background: linear-gradient(
+    to bottom,
+    #0a1a2b,
+    #050d18
+  );
+
+  color: #7ee8ff;
+
+  border: 1px solid rgba(0, 200, 255, 0.6);
+  border-radius: 6px;
+
+  
+
+font-size: 12px;
+padding: 8px;
+
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+  font-family: "Courier New", monospace;
+
+  box-shadow:
+    0 0 6px rgba(0, 200, 255, 0.4),
+    inset 0 0 6px rgba(0, 200, 255, 0.15);
+
+  transition: all 0.12s ease;
+
+  backdrop-filter: blur(2px);
+
+  /* LED text glow */
+  text-shadow:
+    0 0 2px rgba(0,255,255,0.8),
+    0 0 6px rgba(0,255,255,0.4);
+}
+
+button:hover {
+  border-color: rgba(0, 255, 255, 0.9);
+
+  box-shadow:
+    0 0 10px rgba(0, 255, 255, 0.6),
+    inset 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+button:active {
+  transform: translateY(1px);
+
+  box-shadow:
+    0 0 3px rgba(0, 200, 255, 0.3),
+    inset 0 0 10px rgba(0, 200, 255, 0.4);
+}
+
+button:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  border-color: rgba(0, 150, 200, 0.2);
+}
+
+/* =====================
+   MODAL
+===================== */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+.modal-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-box {
+  position: relative;
+  width: 90%;
+  max-width: 380px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 30, 45, 0.98),
+    rgba(5, 10, 18, 0.98)
+  );
+
+  border: 1px solid #2a3a4f;
+  border-radius: 10px;
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.9),
+    inset 0 0 20px rgba(0,200,255,0.08);
+
+  padding: 10px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 12px;
+  color: #7ee8ff;
+  letter-spacing: 1.2px;
+
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+
+  border-bottom: 1px solid rgba(0,255,255,0.1);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #7ee8ff;
+  font-size: 14px;
+}
+
+.modal-content {
+  color: #cdeaff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* modal buttons */
+.modal-content button {
+  width: 100%;
+  margin-top: 6px;
+
+  padding: 10px;
+
+  background: linear-gradient(#e6e9ed, #cfd6dd);
+  color: #101418;
+
+  border: none;
+  border-radius: 6px;
+}
+
+/* =====================
+   SHIP LAYOUT
+===================== */
+
+
+
+.ship-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);  /* 2x2 */
+  gap: 8px;
+}
+
+.ship-part {
+  background: rgba(0, 200, 255, 0.08);
+  border: 1px solid rgba(0, 200, 255, 0.3);
+
+  text-align: center;
+
+  padding: 10px;
+  font-size: 12px;
+}
+
+/* DAMAGE STATES */
+.ship-part.ok {
+  color: #7ee8ff;
+}
+
+.ship-part.warn {
+  color: #ffc46b;
+}
+
+.ship-part.critical {
+  color: #ff6b6b;
+}
+
+.dual-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.hologram-panel {
+  position: relative;
+  height: 120px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 8px;
+
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 150, 255, 0.08),
+    transparent 70%
+  );
+
+  box-shadow:
+    inset 0 0 15px rgba(0, 200, 255, 0.1);
+}
+
+.hologram-core {
+  position: absolute;
+  bottom: 5px;
+  width: 30px;
+  height: 6px;
+
+  background: rgba(0, 255, 255, 0.6);
+
+  box-shadow:
+    0 0 10px rgba(0,255,255,0.8),
+    0 0 20px rgba(0,255,255,0.4);
+}
+
+.hologram-image {
+  max-width: 90%;
+  max-height: 80%;
+
+  opacity: 0.7;
+
+  filter:
+    brightness(1.2)
+    contrast(1.3)
+    drop-shadow(0 0 6px rgba(0,255,255,0.8));
+
+  pointer-events: none;
+}
+
+.hologram-panel::after {
+  content: "";
+
+  position: absolute;
+  bottom: 10px;
+  width: 70%;
+  height: 80%;
+
+  background: linear-gradient(
+    to top,
+    rgba(0,255,255,0.2),
+    transparent
+  );
+
+  filter: blur(6px);
+
+  pointer-events: none;
+}
+
+@keyframes holoFlicker {
+  0% { opacity: 0.7; }
+  48% { opacity: 0.7; }
+  50% { opacity: 0.5; }
+  52% { opacity: 0.7; }
+  100% { opacity: 0.7; }
+}
+
+.hologram-image {
+  animation: holoFlicker 3s infinite alternate;
+}
+
+
+.synth-resources {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0,255,255,0.1);
+}
+
+
+.synth-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+
+  height: 100%;
+}
+
+
+
+.synth-grid button {
+  padding: 8px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100%;
+  gap: 4px;
+  text-align: left;
+}
+
+.synth-grid button.upgrade-card {
+  padding: 10px;
+  min-height: 110px;
+}
+
+
+.command-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  overflow: hidden;
+}
+
+
+#commandButtons {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  overflow: hidden;
+
+}
+
+#commandModal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+  overflow: hidden;
+  color: #cdeaff;
+  overflow-y: auto;
+
+}
+
+
+#commandButtons {
+  display: grid;
+}
+
+.modal-header-inline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 11px;
+  color: #7ee8ff;
+
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(0,255,255,0.1);
+}
+
+/* small clean close button */
+.close-btn {
+  background: none;
+  border: none;
+
+  color: #7ee8ff;
+  font-size: 14px;
+  cursor: pointer;
+
+  padding: 2px 6px;
+
+  box-shadow: none;
+  text-shadow: none;
+
+  opacity: 0.7;
+}
+
+.close-btn:hover {
+  opacity: 1;
+  color: #b8f7ff;
+}
+
+.header-resources {
+  display: flex;
+  gap: 8px;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.mining-display {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 10px;
+}
+
+.mining-info {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.large-action {
+  margin-top: auto;
+}
+
+.system-text {
+  font-size: 12px;
+  color: #cdeaff;
+  opacity: 0.9;
+  margin: 4px 0;
+}
+
+.system-text.subtle {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.system-text.highlight {
+  color: #7ee8ff;
+  letter-spacing: 1px;
+}
+
+/* =====================
+ TRANSITIONS (PIXEL FX)
+===================== */
+
+.transition-out {
+  animation: pixelOut 0.15s steps(4) forwards;
+  image-rendering: pixelated;
+  animation-timing-function: steps(4);
+}
+
+.transition-in {
+  animation: pixelIn 0.18s steps(4) forwards;
+  image-rendering: pixelated;
+  animation-timing-function: steps(4);
+}
+
+
+@keyframes pixelOut {
+  0% {
+    transform: scale(1);
+    filter: blur(0px);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(0.96);
+    filter: blur(3px);
+  }
+
+  100% {
+    transform: scale(0.85);
+    filter: blur(6px);
+    opacity: 0;
+  }
+}
+
+@keyframes pixelIn {
+  0% {
+    transform: scale(1.15);
+    filter: blur(6px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+/* =====================
+ PIXEL GRID OVERLAY
+===================== */
+
+.transition-out::after,
+.transition-in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+
+  background-image:
+    linear-gradient(rgba(0,255,255,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.15) 1px, transparent 1px);
+
+  background-size: 8px 8px;
+
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
